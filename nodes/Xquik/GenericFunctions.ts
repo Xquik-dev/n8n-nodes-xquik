@@ -21,23 +21,20 @@ export function addOptionalParameter(parameters: IDataObject, name: string, valu
 	}
 }
 
-function isDataValue(entry: unknown): entry is IDataObject[string] {
-	return (
-		typeof entry === 'string' ||
-		typeof entry === 'number' ||
-		typeof entry === 'boolean' ||
-		typeof entry === 'object' ||
-		entry === undefined
-	);
-}
-
 function toDataObject(value: unknown): IDataObject | undefined {
 	if (typeof value !== 'object' || value === null || Array.isArray(value)) {
 		return undefined;
 	}
+	const source: Readonly<Record<string, unknown>> = { ...value };
 	const fields: [string, IDataObject[string]][] = [];
-	for (const [key, entry] of Object.entries(value)) {
-		if (!isDataValue(entry)) {
+	for (const [key, entry] of Object.entries(source)) {
+		if (
+			typeof entry !== 'string' &&
+			typeof entry !== 'number' &&
+			typeof entry !== 'boolean' &&
+			typeof entry !== 'object' &&
+			entry !== undefined
+		) {
 			return undefined;
 		}
 		fields.push([key, entry]);
