@@ -125,5 +125,5 @@ test('xquikApiRequest keeps a __proto__ key of the answer as its own field', asy
 		['__proto__', { admin: true }],
 		['ok', true],
 	]);
-	assert.equal(Object.getPrototypeOf(response), Object.prototype);
+	assert.equal(Reflect.getPrototypeOf(response), Reflect.getPrototypeOf({}));
 });
