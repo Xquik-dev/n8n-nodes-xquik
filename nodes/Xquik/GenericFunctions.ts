@@ -25,9 +25,9 @@ function toDataObject(value: unknown): IDataObject | undefined {
 	if (typeof value !== 'object' || value === null || Array.isArray(value)) {
 		return undefined;
 	}
-	const data: IDataObject = {};
-	const fields: Readonly<Record<string, unknown>> = { ...value };
-	for (const [key, entry] of Object.entries(fields)) {
+	const source: Readonly<Record<string, unknown>> = { ...value };
+	const fields: [string, IDataObject[string]][] = [];
+	for (const [key, entry] of Object.entries(source)) {
 		if (
 			typeof entry !== 'string' &&
 			typeof entry !== 'number' &&
@@ -37,9 +37,9 @@ function toDataObject(value: unknown): IDataObject | undefined {
 		) {
 			return undefined;
 		}
-		data[key] = entry;
+		fields.push([key, entry]);
 	}
-	return data;
+	return Object.fromEntries(fields);
 }
 
 export async function xquikApiRequest(
