@@ -22,6 +22,10 @@ function addPackage(folder: string, name: string): void {
 	writeFileSync(join(folder, name, 'index.js'), '');
 }
 
+function resolveFromTests(project: string, name: string): string {
+	return createRequire(join(project, 'tests/resolve.mts')).resolve(name);
+}
+
 function installDev(
 	t: TestContext,
 	{ before = () => undefined, npm = INSTALL }: { before?: (project: string) => void; npm?: string } = {},
@@ -60,9 +64,8 @@ for (const [name, before] of STATES) {
 	test(`the tests resolve packages only from dev after ${name}`, (t) => {
 		const { output, project, status } = installDev(t, { before });
 		assert.equal(status, 0, output);
-		const tests = createRequire(join(project, 'tests/resolve.mts'));
-		assert.equal(tests.resolve('fast-check'), join(project, 'dev/node_modules/fast-check/index.js'));
-		assert.throws(() => tests.resolve('old-package'), { code: 'MODULE_NOT_FOUND' });
+		assert.equal(resolveFromTests(project, 'fast-check'), join(project, 'dev/node_modules/fast-check/index.js'));
+		assert.throws(() => resolveFromTests(project, 'old-package'), { code: 'MODULE_NOT_FOUND' });
 		assert.equal(readlinkSync(join(project, 'node_modules')), 'dev/node_modules');
 	});
 }
