@@ -3,10 +3,17 @@
 # SPDX-License-Identifier: MIT
 
 # Installs the development tree from dev/package.json, whose overrides the
-# published package.json may not hold, & links it where Node & tsc look.
+# published package.json may not hold, & links it where Node & tsc look. A link
+# made over a real directory lands inside it, so whatever node_modules held goes
+# first.
 
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 npm ci --prefix dev --ignore-scripts --no-audit --no-fund
-ln -sfn dev/node_modules node_modules
+rm -rf node_modules
+ln -s dev/node_modules node_modules
+if [[ ! -d node_modules || ! node_modules -ef dev/node_modules ]]; then
+	printf 'install-dev stopped: node_modules does not resolve to dev/node_modules. Check that npm ci made it, then retry.\n' >&2
+	exit 1
+fi
