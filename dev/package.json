@@ -24,7 +24,7 @@
 		"globals": "17.14.0",
 		"n8n-workflow": "2.44.1",
 		"nock": "14.0.14",
-		"type-coverage": "2.30.4",
+		"type-coverage": "2.31.2",
 		"type-fest": "5.10.0",
 		"typescript": "6.0.3",
 		"typescript-eslint": "8.71.2",
