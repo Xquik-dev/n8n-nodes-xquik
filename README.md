@@ -1,13 +1,15 @@
-# n8n X (Twitter) Integration by Xquik
+# Xquik n8n X (Twitter) node & integration
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-These n8n nodes call the Xquik API.
+These n8n nodes call the Xquik X (Twitter) API.
 
-Use this n8n X (Twitter) integration by Xquik to search tweets, posts & users.
-It also reads trends, checks follows & shows your credits.
+Use this n8n X (Twitter) node for X (Twitter) automation & bot workflows.
+Search tweets, posts & users, read trends, check follows & view credits.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is the world's fastest, cheapest X (Twitter) scraper and API service.
+It delivers the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -37,13 +39,13 @@ cd ~/.n8n/nodes
 npm install n8n-nodes-xquik
 ```
 
-## Add your Xquik API key
+## Add your Xquik X (Twitter) API key
 
 1. Copy a key from [your Xquik account](https://dashboard.xquik.com/en/account?tab=api-keys).
 2. Create an **Xquik API** credential in n8n.
 3. Paste the key into **API Key**, then save.
 
-## Build X (Twitter) automation & a bot in n8n
+## Build X (Twitter) automation & bot workflows in n8n
 
 This workflow searches X (Twitter) every 15 minutes.
 Paste it into the n8n editor, then pick your Xquik credential.
@@ -111,8 +113,8 @@ Private reads & account actions need a connected X (Twitter) account.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs its own REST API.
-This node calls that API, not the official X (Twitter) API.
+No. Xquik runs an independent X (Twitter) API alternative.
+This n8n Twitter node calls Xquik's REST API, not the official API.
 
 ## More Xquik tools
 
