@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-xquik",
 	"version": "0.1.8",
-	"description": "n8n X (Twitter) node for X (Twitter) automation & bot workflows. Search tweets, posts, users & trends. Not affiliated with X Corp.",
+	"description": "n8n Twitter node for X (Twitter) automation & Twitter bot workflows. Search tweets, posts, users & trends. Not affiliated with X Corp.",
 	"license": "MIT",
 	"homepage": "https://github.com/Xquik-dev/n8n-nodes-xquik",
 	"keywords": [
