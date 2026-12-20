@@ -4,7 +4,7 @@ title: Xquik n8n Twitter Node & X (Twitter) Integration
 type: software
 abstract: >-
   n8n Twitter community node for Twitter automation & Twitter bot workflows.
-  Call the X (Twitter) API to search tweets, posts, users & trends.
+  Run tweet search & read posts, users & trends through the Xquik X (Twitter) API.
 authors:
   - name: Xquik
     website: https://xquik.com
