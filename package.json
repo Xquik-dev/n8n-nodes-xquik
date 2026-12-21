@@ -1,15 +1,16 @@
 {
 	"name": "n8n-nodes-xquik",
 	"version": "0.1.8",
-	"description": "n8n Twitter node by Xquik. Search tweets & users, read trends & check follows. Not affiliated with X Corp.",
+	"description": "n8n Twitter node for X (Twitter) automation & Twitter bot workflows. Search tweets, posts, users & trends. Not affiliated with X Corp.",
 	"license": "MIT",
 	"homepage": "https://github.com/Xquik-dev/n8n-nodes-xquik",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
 		"n8n-twitter",
-    "twitter-automation",
-    "twitter-bot",
+		"n8n-twitter-integration",
+		"twitter-automation",
+		"twitter-bot",
 		"n8n-twitter-scraper",
 		"n8n-twitter-api",
 		"n8n-twitter-node",
@@ -17,8 +18,10 @@
 		"xquik",
 		"twitter-api",
 		"x-api",
+		"x-twitter",
 		"twitter-search",
-		"tweet-search"
+		"tweet-search",
+		"search-tweets"
 	],
 	"author": {
 		"name": "Xquik",

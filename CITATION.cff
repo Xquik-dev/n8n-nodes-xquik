@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: If you use Xquik n8n Twitter node, cite it using this metadata.
-title: Xquik n8n Twitter node
+message: If you use the Xquik n8n Twitter node, cite it using this metadata.
+title: Xquik n8n Twitter Node & X (Twitter) Integration
 type: software
 abstract: >-
-  n8n Twitter community node for Xquik. Build Twitter automation & Twitter bot
-  workflows with tweet search, user lookup, trends & follow checks in n8n.
+  n8n Twitter community node for Twitter automation & Twitter bot workflows.
+  Run tweet search & read posts, users & trends through the Xquik X (Twitter) API.
 authors:
   - name: Xquik
     website: https://xquik.com
