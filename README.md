@@ -3,10 +3,11 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This n8n Twitter node calls the Xquik X (Twitter) API.
+This n8n Twitter node calls the Xquik API.
 
-Use this n8n X (Twitter) node for Twitter automation & Twitter bot workflows.
-Search tweets, posts & users, read trends, check follows & view credits.
+Use this n8n Twitter integration for Twitter automation & Twitter bot workflows.
+Run Twitter search, tweet search, Twitter user search & Twitter trends in n8n.
+Search tweets, check follows & view credits without an X developer account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -40,13 +41,15 @@ npm install n8n-nodes-xquik
 
 ## Add your Xquik X (Twitter) API key
 
+Public reads need no X API key or Twitter API key from X Corp.
+
 1. Copy a key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
 2. Create an **Xquik API** credential in n8n.
 3. Paste the key into **API Key**, then save.
 
 ## Build Twitter automation & Twitter bot workflows in n8n
 
-This workflow searches X (Twitter) every 15 minutes.
+This workflow runs Twitter search every 15 minutes for Twitter data in n8n.
 Paste it into the n8n editor, then pick your Xquik credential.
 
 ```json
@@ -71,6 +74,7 @@ Paste it into the n8n editor, then pick your Xquik credential.
 }
 ```
 
+Use Twitter search operators like `from:` or `-filter:replies` for Twitter advanced search.
 Next, read the [n8n guide](https://docs.xquik.com/guides/n8n), the [operations table](#operations) or the [n8n community node docs](https://docs.n8n.io/integrations/community-nodes/).
 
 <!-- trust:start -->
@@ -93,27 +97,33 @@ Checked on 2026-12-07. See each number with its date & source on [xquik.com/en/b
 
 | Task | Resource | Operation | Xquik route |
 | --- | --- | --- | --- |
-| Search tweets | Tweet | Search | `GET /x/tweets/search` |
-| Search users | User | Search | `GET /x/users/search` |
-| Read regional trends | Trend | Get Many | `GET /trends` |
-| Check whether 1 account follows another | Follow | Check | `GET /x/followers/check` |
+| Search tweets with Twitter search operators | Tweet | Search | `GET /x/tweets/search` |
+| Search Twitter users by name or handle | User | Search | `GET /x/users/search` |
+| Read regional Twitter trends | Trend | Get Many | `GET /trends` |
+| Run a Twitter follow check between 2 accounts | Follow | Check | `GET /x/followers/check` |
 | View available credits | Account | Get Credits | `GET /credits` |
 
 The node sends your key in the `x-api-key` header.
-Add a Slack, email or HTTP node after a search to forward results.
-Use the [Xquik API](https://docs.xquik.com/api-reference/overview) for full follower exports or posting.
+Add a Slack, email or HTTP node to search Twitter & forward results.
+Use the [Xquik API](https://docs.xquik.com/api-reference/overview) for follower exports, a Twitter scraper or posting.
 
 ## Questions
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & account actions need a connected X (Twitter) account.
+No. Run Twitter search without account credentials using 1 Xquik API key.
+This node runs public reads only and needs no Twitter developer account.
+X account actions like posting & bookmarking need a connected X account.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs an independent X (Twitter) API alternative.
-This n8n Twitter node calls Xquik's REST API, not the official API.
+No. Xquik runs an independent [X API alternative](https://docs.xquik.com/alternatives/x-api) & Twitter API alternative.
+This n8n Twitter node calls Xquik's REST API, not the official Twitter API.
+
+### How does Xquik X (Twitter) API pricing work?
+
+Xquik charges only for delivered, unique, filter-matching results.
+See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
 
 ## More Xquik tools
 
