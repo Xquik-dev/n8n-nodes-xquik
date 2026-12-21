@@ -4,8 +4,9 @@ title: Xquik n8n Twitter Node & X (Twitter) Integration
 type: software
 abstract: >-
   n8n X (Twitter) community node & X (Twitter) data API client for Twitter
-  automation & Twitter bot workflows. Run tweet search & read posts, users &
-  trends through the Xquik X (Twitter) data API.
+  automation & Twitter bot workflows. Run tweet search & read tweets, posts,
+  users & trends through the Xquik X (Twitter) data API from $0.00015 per
+  result. Not affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
