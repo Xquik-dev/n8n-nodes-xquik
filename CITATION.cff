@@ -3,8 +3,9 @@ message: If you use the Xquik n8n Twitter node, cite it using this metadata.
 title: Xquik n8n Twitter Node & X (Twitter) Integration
 type: software
 abstract: >-
-  n8n Twitter community node for Twitter automation & Twitter bot workflows.
-  Run tweet search & read posts, users & trends through the Xquik X (Twitter) API.
+  n8n X (Twitter) community node & X (Twitter) data API client for Twitter
+  automation & Twitter bot workflows. Run tweet search & read posts, users &
+  trends through the Xquik X (Twitter) data API.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -19,3 +20,4 @@ keywords:
   - Twitter automation
   - Twitter bot
   - X API
+  - X (Twitter) data API

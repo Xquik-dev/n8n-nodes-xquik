@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-xquik",
 	"version": "0.1.8",
-	"description": "n8n Twitter node for Twitter automation & Twitter bot workflows. Search tweets, users & Twitter trends with an X API alternative. Not affiliated with X Corp.",
+	"description": "n8n X (Twitter) node & X (Twitter) data API integration from $0.00015 per result for Twitter automation & bot workflows. Search tweets, users & trends. Not affiliated with X Corp.",
 	"license": "MIT",
 	"homepage": "https://github.com/Xquik-dev/n8n-nodes-xquik",
 	"keywords": [
@@ -28,7 +28,13 @@
 		"twitter-api-alternative",
 		"twitter-user-search",
 		"twitter-follow-check",
-		"twitter-data"
+		"twitter-data",
+		"twitter-data-api",
+		"x-data-api",
+		"pay-per-use",
+		"guest-wallets",
+		"mpp",
+		"mcp"
 	],
 	"author": {
 		"name": "Xquik",
