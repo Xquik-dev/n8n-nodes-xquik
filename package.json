@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-xquik",
 	"version": "0.1.8",
-	"description": "n8n Twitter node & cheapest X (Twitter) data API integration from USD 0.00015 per result for Twitter automation & bot workflows. Search posts, tweets, users, trends, webhooks & MCP. Not affiliated with X Corp.",
+	"description": "n8n Twitter node & cheapest X (Twitter) data API integration from USD 0.00015 per result for Twitter automation & bot workflows. Search tweets, posts, users, trends, webhooks & MCP. Not affiliated with X Corp.",
 	"license": "MIT",
 	"homepage": "https://github.com/Xquik-dev/n8n-nodes-xquik",
 	"keywords": [
