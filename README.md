@@ -7,8 +7,8 @@ This n8n Twitter node calls the Xquik X (Twitter) data API.
 
 Use this n8n Twitter integration for Twitter automation & Twitter bot workflows.
 Run Twitter search, tweet search, Twitter user search & Twitter trends in n8n.
-Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
-Search tweets, check follows, and view credits without an X account or X developer account.
+Read public X (Twitter) posts and tweets at USD 0.00015 per unique, delivered, filter-matching result, or USD 0.15 per 1,000 results.
+Public reads and search run on Xquik's own infrastructure without an X account or X developer account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -98,13 +98,17 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 
 | Task | Resource | Operation | Xquik route |
 | --- | --- | --- | --- |
-| Search tweets with Twitter search operators | Tweet | Search | `GET /x/tweets/search` |
+| Search tweets and posts with Twitter search operators | Tweet | Search | `GET /x/tweets/search` |
 | Search Twitter users by name or handle | User | Search | `GET /x/users/search` |
 | Read regional Twitter trends | Trend | Get Many | `GET /trends` |
 | Run a Twitter follow check between 2 accounts | Follow | Check | `GET /x/followers/check` |
 | View available credits | Account | Get Credits | `GET /credits` |
 
-The node sends your key in the `x-api-key` header.
+The node sends your key in the `x-api-key` header against `https://xquik.com/api/v1`.
+**Tweet / Search** supports `queryType` (`Latest` or `Top`), `limit` (1 to 10,000, default 50), and `cursor` pagination.
+Its **Additional Fields** filter by `fromUser`, `lang` (sent as `language`), `sinceTime`, `untilTime`, and `verifiedOnly`.
+**Trend / Get Many** accepts `woeid` (default `1` for worldwide) and `count` (1 to 50, default 30).
+The node also sets `usableAsTool`, so you can attach it directly to an n8n **AI Agent** node.
 Add a Slack, email or HTTP node to search Twitter & forward results.
 Use the [Xquik API](https://docs.xquik.com/api-reference/overview) for follower exports, a Twitter scraper, real-time monitors or posting.
 
@@ -157,7 +161,9 @@ Guest wallets cover eligible paid-read routes only and exclude writes, monitors,
 ### Direct MPP HTTP 402 reads
 
 For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
-Direct MPP HTTP 402 covers only the 21 fixed-price GET routes in Xquik's OpenAPI spec, such as `GET /api/v1/x/tweets/{id}`, `GET /api/v1/x/users/{id}`, `GET /api/v1/x/followers/check`, `GET /api/v1/trends`, `GET /api/v1/x/trends`, and `GET /api/v1/x/articles/{tweetId}`.
+Direct MPP HTTP 402 covers only the 21 fixed-price GET routes marked with `x-payment-info` in Xquik's OpenAPI spec.
+`GET /api/v1/x/articles/{tweetId}` costs USD 0.00075 per call, and the other 20 fixed-price routes cost USD 0.00015 each.
+Those routes include `GET /api/v1/x/tweets/{id}`, `GET /api/v1/x/users/{id}`, `GET /api/v1/x/followers/check`, `GET /api/v1/trends`, and `GET /api/v1/x/trends`.
 Direct MPP does not cover tweet search, user search, or timelines.
 Use a Guest Wallet or an Xquik API key for search and timeline reads.
 
@@ -200,8 +206,10 @@ Xquik and marketplace listings carry no free tier.
 | Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
-| Business plan | USD 199 a month for 1.67M credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. |
+| AI post analysis | 2 credits per analyzed post | USD 0.0003 PAYG | Covers sentiment, brand, news, signals, and viral score. |
+| X Article read | 5 credits per article | USD 0.00075 PAYG | Full long-form X Article text and metadata. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
 | Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
@@ -212,22 +220,38 @@ See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing)
 ## Rate limits
 
 Read endpoints allow 500 requests per second per account.
+Change endpoints allow 6,000 requests per minute, and connected-account X actions allow 120 requests per minute.
+Every authenticated response sends `RateLimit-Policy` and `RateLimit` headers.
 Requests over the limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
 See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to handle Twitter rate limit exceeded responses.
 
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Replace TwitterAPI.io HTTP Request nodes in n8n with `n8n-nodes-xquik` for tweet search, user search, trends, and follow checks.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty calls, retries, failed requests, and filtered rows cost 0 credits.
-Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
+Empty searches, retries, failed requests, and filtered rows cost 0 credits.
+Both APIs authenticate with the `x-api-key` header and paginate with `next_cursor` and `cursor`.
+Replace retired TwitterAPI.io HTTP Request nodes with `n8n-nodes-xquik` or point HTTP Request nodes at `https://xquik.com/api/v1`.
+
+| Retired TwitterAPI.io route | n8n replacement with Xquik | Key parameter changes |
+| --- | --- | --- |
+| `GET /twitter/tweet/advanced_search` | Xquik node **Tweet / Search** (`GET /x/tweets/search`) | Rename `query` to `q`, keep `queryType` and `cursor` |
+| `GET /twitter/user/search` | Xquik node **User / Search** (`GET /x/users/search`) | Rename `query` to `q`, keep `cursor` |
+| `GET /twitter/trends` | Xquik node **Trend / Get Many** (`GET /trends`) | Keep `woeid` and `count` |
+| `GET /twitter/user/check_follow_relationship` | Xquik node **Follow / Check** (`GET /x/followers/check`) | Rename `source_user_name` and `target_user_name` to `source` and `target` |
+| `GET /oapi/my/info` | Xquik node **Account / Get Credits** (`GET /credits`) | Read balance directly with your `x-api-key` |
+| `GET /twitter/user/info` and `/twitter/user/last_tweets` | HTTP Request node to `GET /x/users/{id}` and `/tweets` | Move `userName` or `userId` into `{id}` path segment |
+| `POST /oapi/tweet_filter/add_rule` and WebSocket | `POST /monitors/keywords` and n8n **Webhook Trigger** | Rename `value` to `query` and verify `X-Xquik-Signature` |
+
+Public reads and search run on Xquik's own infrastructure without an X account or login cookies.
+Connected X accounts serve only posting and write actions.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every route mapping.
 
 ## Questions
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads and monitors run on Xquik's infrastructure without an X account or Twitter developer account.
+No. Public reads and monitors run on Xquik's own infrastructure without an X account or Twitter developer account.
 This node runs public reads only with 1 Xquik API key.
 Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, follows, bookmarks, and direct messages.
 
