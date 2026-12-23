@@ -46,7 +46,7 @@ The workflow uses pure npm OIDC Trusted Publishing with provenance and no static
 
 ### Configure the npm environment and trusted publisher
 
-1. Protect the `npm` GitHub environment with `kriptoburak` as the only required reviewer.
+1. Protect the `npm` GitHub environment with `burak-bayir` as the only required reviewer.
 2. Disable administrator bypass on that environment.
 3. Restrict deployment branches to tags matching `v*`.
 4. Configure npm Trusted Publishing for `n8n-nodes-xquik` with repository `Xquik-dev/n8n-nodes-xquik`, workflow `release.yml`, and environment `npm`.
