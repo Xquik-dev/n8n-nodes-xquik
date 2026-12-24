@@ -132,7 +132,7 @@ Before routing events, verify `X-Xquik-Signature` as the `sha256=` HMAC-SHA256 d
 Check that `X-Xquik-Timestamp` is within 5 minutes, and reject repeated `X-Xquik-Nonce` values.
 Return `2xx` within 10 seconds.
 Failed deliveries retry for up to 30 days at 0 credits.
-Active 1-second monitors cost 30 credits per active monitor-hour, with stored events and signed webhook deliveries included.
+Active monitors check every second and cost 30 credits per active monitor-hour, with stored events and signed webhook deliveries included.
 Read [webhooks overview](https://docs.xquik.com/webhooks/overview), [webhook signature verification](https://docs.xquik.com/webhooks/verification), or manage endpoints in [Xquik webhooks](https://dashboard.xquik.com/en/webhooks).
 
 ## Accountless access & remote MCP
@@ -207,13 +207,14 @@ Xquik and marketplace listings carry no free tier.
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
 | Business plan | USD 199 a month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
-| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. |
+| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. |
+| Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | AI post analysis | 2 credits per analyzed post | USD 0.0003 PAYG | Covers sentiment, brand, news, signals, and viral score. |
 | X Article read | 5 credits per article | USD 0.00075 PAYG | Full long-form X Article text and metadata. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
-| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
-| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
+| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Checks every second. Stored events and signed webhook deliveries included. |
+| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and failed requests cost zero. |
 
 See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
@@ -229,7 +230,7 @@ See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to handle
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty searches, retries, failed requests, and filtered rows cost 0 credits.
+Empty searches, failed requests, and filtered rows cost 0 credits.
 Both APIs authenticate with the `x-api-key` header and paginate with `next_cursor` and `cursor`.
 Replace retired TwitterAPI.io HTTP Request nodes with `n8n-nodes-xquik` or point HTTP Request nodes at `https://xquik.com/api/v1`.
 
