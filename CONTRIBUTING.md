@@ -41,7 +41,7 @@ Set `CHECK_LOCAL_HERE=1` to run the checks on the current host.
 
 ## Release a version
 
-GitHub Actions in this repository runs only for releases in [.github/workflows/release.yml](.github/workflows/release.yml).
+GitHub Actions in this repository runs only for releases in [.github/workflows/publish.yml](.github/workflows/publish.yml).
 The workflow uses pure npm OIDC Trusted Publishing with provenance and no static `NPM_TOKEN` secret.
 
 ### Configure the npm environment and trusted publisher
@@ -49,7 +49,7 @@ The workflow uses pure npm OIDC Trusted Publishing with provenance and no static
 1. Protect the `npm` GitHub environment with `burak-bayir` as the only required reviewer.
 2. Disable administrator bypass on that environment.
 3. Restrict deployment branches to tags matching `v*`.
-4. Configure npm Trusted Publishing for `n8n-nodes-xquik` with repository `Xquik-dev/n8n-nodes-xquik`, workflow `release.yml`, and environment `npm`.
+4. Configure npm Trusted Publishing for `n8n-nodes-xquik` with repository `Xquik-dev/n8n-nodes-xquik`, workflow `publish.yml`, and environment `npm`.
 
 ### Publish with GitHub Actions
 
