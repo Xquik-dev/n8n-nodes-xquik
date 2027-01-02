@@ -31,10 +31,13 @@
 		"zod": "4.6.7"
 	},
 	"overrides": {
+		"@isaacs/nonrecursive-glob-match": "1.1.15",
 		"axios": "1.23.0",
 		"css-select": "7.0.0",
 		"css-what": "8.1.0",
-		"minimatch@^10": "11.0.10",
+		"glob": "15.0.21",
+		"js-yaml@^4": "4.4.1",
+		"minimatch@>=9": "11.0.33",
 		"semver": "7.8.6",
 		"zod": "4.6.7"
 	}
