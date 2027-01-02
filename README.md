@@ -135,7 +135,7 @@ Failed deliveries retry for up to 30 days at 0 credits.
 Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours.
 They check quieter accounts about every 10 seconds.
 Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
-Each active monitor costs 30 credits per active monitor-hour, with stored events and signed webhook deliveries included.
+Each active account or post monitor costs 40 credits per active monitor-hour, and each active keyword monitor costs 60 credits per active monitor-hour, with stored events and signed webhook deliveries included.
 Read [webhooks overview](https://docs.xquik.com/webhooks/overview), [webhook signature verification](https://docs.xquik.com/webhooks/verification), or manage endpoints in [Xquik webhooks](https://dashboard.xquik.com/en/webhooks).
 
 ## Accountless access and remote MCP
@@ -216,15 +216,15 @@ Xquik and marketplace listings carry no free tier.
 | X Article read | 5 credits per article | USD 0.00075 PAYG | Full long-form X Article text and metadata. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
-| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours. They check quieter accounts about every 10 seconds. Post monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks. Stored events and signed webhook deliveries included. |
+| Active account or post monitor | 40 credits per active monitor-hour | USD 0.144 a day PAYG | Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours. They check quieter accounts about every 10 seconds. Post monitors check every 2 to 4 seconds. Stored events and signed webhook deliveries included. |
+| Active keyword monitor | 60 credits per active monitor-hour | USD 0.216 a day PAYG | Keyword searches can take an hour or more between checks. Stored events and signed webhook deliveries included. |
 | Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and failed requests cost zero. |
 
 See [X API pricing and Twitter API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
 ## Rate limits
 
-Read endpoints allow 500 requests per second per account.
-Change endpoints allow 6,000 requests per minute, and connected-account X actions allow 120 requests per minute.
+Read endpoints (`GET`, `HEAD`, and `OPTIONS`) allow 500 requests per second per account across all API keys.
 Every authenticated response sends `RateLimit-Policy` and `RateLimit` headers.
 Requests over the limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
 See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to handle Twitter rate limit exceeded responses.
